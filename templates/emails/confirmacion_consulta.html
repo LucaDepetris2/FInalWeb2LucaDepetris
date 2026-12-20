@@ -1,0 +1,18 @@
+{% extends 'emails/base_email.html' %}
+
+{% block contenido %}
+<h2 style="font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; font-size:26px; margin-top:0;">
+    ¡Gracias por tu consulta, {{ consulta.nombre }}!
+</h2>
+<p>Te confirmamos que recibimos tu solicitud correctamente. Te vamos a responder a la brevedad.</p>
+
+<p style="background-color:#EAEAEA; padding:12px 16px;">
+    <strong>Categoría:</strong> {{ consulta.get_categoria_display }}<br>
+    <strong>Fecha:</strong> {{ consulta.fecha|date:"d/m/Y H:i" }}
+</p>
+
+<p><strong>Tu mensaje:</strong></p>
+<p style="border-left:3px solid #D8CFC2; padding-left:12px; color:#555555;">{{ consulta.mensaje|linebreaksbr }}</p>
+
+<p>Saludos,<br>Tomás – Lumen Photography</p>
+{% endblock %}

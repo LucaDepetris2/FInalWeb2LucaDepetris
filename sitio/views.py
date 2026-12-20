@@ -1,6 +1,11 @@
 from datetime import date
 
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import redirect, render
+
+from lumen.correo import enviar_correo
+
+from .forms import ConsultaForm
 
 # Fotografías del portfolio: archivo (dentro de static), título y categoría
 FOTOS = [
@@ -69,4 +74,23 @@ def sobre_mi(request):
 
 
 def contacto(request):
-    return render(request, 'sitio/contacto.html')
+    if request.method == 'POST':
+        form = ConsultaForm(request.POST)
+        if form.is_valid():
+            consulta = form.save()  # al guardar se clasifica automáticamente
+
+            enviado = enviar_correo(
+                'Recibimos tu consulta - Lumen Photography',
+                'emails/confirmacion_consulta.html',
+                {'consulta': consulta},
+                consulta.email,
+            )
+            if enviado:
+                messages.success(request, 'Tu consulta fue enviada correctamente. Te enviamos un correo de confirmación.')
+            else:
+                messages.warning(request, 'Tu consulta fue recibida, pero no pudimos enviarte el correo de confirmación.')
+            return redirect('contacto')
+    else:
+        form = ConsultaForm()
+
+    return render(request, 'sitio/contacto.html', {'form': form})

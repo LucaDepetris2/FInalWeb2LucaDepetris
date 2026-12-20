@@ -17,9 +17,26 @@
                 <div class="dato-contacto"><span>Estudio</span>Palermo, Buenos Aires</div>
             </div>
             <div class="col-lg-8">
-                <p class="text-muted">Formulario de contacto (próximamente).</p>
+                <form method="post" id="form-contacto" novalidate>
+                    {% csrf_token %}
+                    {% for campo in form %}
+                    <div class="mb-4">
+                        <label for="{{ campo.id_for_label }}" class="form-label">{{ campo.label }}</label>
+                        {{ campo }}
+                        <div class="invalid-feedback" id="error-{{ campo.name }}"></div>
+                        {% for error in campo.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-lumen">Enviar consulta</button>
+                </form>
             </div>
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'sitio/js/contacto.js' %}"></script>
 {% endblock %}

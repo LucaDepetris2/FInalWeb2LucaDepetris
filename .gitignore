@@ -1,0 +1,22 @@
+# Entorno virtual y variables de entorno
+venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Django
+staticfiles/
+db.sqlite3
+
+# Editor / sistema
+.vscode/
+.idea/
+Thumbs.db
+
+# Material de la consigna (no forma parte del proyecto)
+Examen Final (consigna completa).pdf
+Lumen - 1.jpg
+Lumen - 2.jpg
+Lumen - 3.jpg

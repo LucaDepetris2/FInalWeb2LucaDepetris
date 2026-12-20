@@ -3,6 +3,21 @@
    Paleta e identidad visual de Lumen Photography
    ============================================================ */
 
+/* Tipografías del cliente, guardadas en static/fonts (fuentes variables: un archivo cubre todos los pesos) */
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('../fonts/cormorant-garamond.woff2') format('woff2');
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../fonts/montserrat.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 :root {
     --blanco: #FFFFFF;
     --carbon: #222222;

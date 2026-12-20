@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Alumno** | Luca Depetris |
-| **Matrícula** | [MATRÍCULA] |
+| **Matrícula** | 148602 |
 | **Carrera** | Tecnicatura en Programación de Sistemas |
 | **Materia** | Programación Web II |
 | **Profesora** | Analía Villegas |

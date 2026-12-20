@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{# Plantilla intermedia: todas las páginas públicas suman los estilos propios de la app "sitio" #}
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'sitio/css/sitio.css' %}">
+{% endblock %}

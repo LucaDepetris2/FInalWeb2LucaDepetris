@@ -1,0 +1,33 @@
+{% extends 'sitio/base_sitio.html' %}
+{% load static %}
+
+{% block titulo %}Portfolio{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="container">
+        <h1 class="seccion-titulo">Portfolio</h1>
+        <p class="seccion-subtitulo">{{ fotos|length }} fotografías en {{ categorias|length }} categorías</p>
+
+        <div class="filtros">
+            <button class="filtro activo" data-categoria="todas">Todas</button>
+            {% for categoria in categorias %}
+            <button class="filtro" data-categoria="{{ categoria }}">{{ categoria }}</button>
+            {% endfor %}
+        </div>
+
+        <div class="galeria">
+            {% for foto in fotos %}
+            <figure class="galeria-item" data-categoria="{{ foto.categoria }}">
+                <img src="{% static foto.archivo %}" alt="{{ foto.titulo }}" loading="lazy">
+                <figcaption>{{ foto.titulo }} · {{ foto.categoria|upper }}</figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'sitio/js/portfolio.js' %}"></script>
+{% endblock %}

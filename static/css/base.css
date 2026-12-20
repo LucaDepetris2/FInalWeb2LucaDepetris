@@ -1,0 +1,207 @@
+/* ============================================================
+   Estilos generales del proyecto (todas las páginas y el panel)
+   Paleta e identidad visual de Lumen Photography
+   ============================================================ */
+
+:root {
+    --blanco: #FFFFFF;
+    --carbon: #222222;
+    --gris: #EAEAEA;
+    --beige: #D8CFC2;
+    --fuente-titulos: 'Cormorant Garamond', serif;
+    --fuente-textos: 'Montserrat', sans-serif;
+}
+
+body {
+    font-family: var(--fuente-textos);
+    font-weight: 300;
+    color: var(--carbon);
+    background-color: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--fuente-titulos);
+    font-weight: 500;
+}
+
+a {
+    color: var(--carbon);
+}
+
+/* ---------- Barra de navegación ---------- */
+.navbar-lumen {
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--gris);
+    padding: 1rem 0;
+}
+
+.navbar-lumen .navbar-brand {
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.navbar-lumen .nav-link {
+    font-size: 0.75rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    color: var(--carbon);
+    margin-left: 1rem;
+    border-bottom: 1px solid transparent;
+}
+
+.navbar-lumen .nav-link:hover,
+.navbar-lumen .nav-link.active {
+    color: var(--carbon);
+    border-bottom-color: var(--beige);
+}
+
+/* ---------- Títulos de sección ---------- */
+.seccion {
+    padding: 5rem 0;
+}
+
+.seccion-titulo {
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.seccion-subtitulo {
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: #777;
+    margin-bottom: 3rem;
+}
+
+.seccion-subtitulo::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background-color: var(--beige);
+    vertical-align: middle;
+    margin-right: 0.8rem;
+}
+
+/* ---------- Botones ---------- */
+.btn-lumen {
+    background-color: var(--carbon);
+    color: var(--blanco);
+    border: 1px solid var(--carbon);
+    border-radius: 0;
+    padding: 0.7rem 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+}
+
+.btn-lumen:hover {
+    background-color: var(--blanco);
+    color: var(--carbon);
+}
+
+.btn-lumen-claro {
+    background-color: transparent;
+    color: var(--carbon);
+}
+
+.btn-lumen-claro:hover {
+    background-color: var(--carbon);
+    color: var(--blanco);
+}
+
+/* ---------- Alertas (mensajes de Django) ---------- */
+.alert-lumen {
+    border-radius: 0;
+    border: 1px solid var(--gris);
+    border-left: 4px solid var(--carbon);
+    background-color: var(--blanco);
+    color: var(--carbon);
+    font-size: 0.9rem;
+}
+
+.alert-lumen.alert-success { border-left-color: var(--beige); background-color: #FAF8F5; }
+.alert-lumen.alert-error   { border-left-color: #8A2D2D; }
+.alert-lumen.alert-warning { border-left-color: #B08D57; }
+
+/* ---------- Formularios ---------- */
+.form-control,
+.form-select {
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid #BBB;
+    padding-left: 0;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: none;
+    border-bottom-color: var(--carbon);
+}
+
+.form-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+}
+
+/* ---------- Pie de página ---------- */
+.footer-lumen {
+    background-color: var(--beige);
+    padding: 3rem 0 1.5rem;
+    font-size: 0.85rem;
+}
+
+.footer-marca {
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+}
+
+.footer-titulo {
+    font-size: 0.75rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.footer-copy {
+    border-top: 1px solid rgba(34, 34, 34, 0.2);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+    .navbar-lumen .nav-link {
+        margin-left: 0;
+        padding: 0.8rem 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .seccion {
+        padding: 3rem 0;
+    }
+
+    .seccion-titulo {
+        font-size: 2.1rem;
+    }
+}

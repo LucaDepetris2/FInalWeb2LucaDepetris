@@ -1,0 +1,216 @@
+/* ============================================================
+   Estilos propios de la app "sitio" (páginas públicas)
+   ============================================================ */
+
+/* ---------- Portada (Inicio) ---------- */
+.hero {
+    position: relative;
+    height: 80vh;
+    min-height: 420px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    color: var(--blanco);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(34, 34, 34, 0.65), rgba(34, 34, 34, 0.05));
+}
+
+.hero .container {
+    position: relative;
+    padding-bottom: 4rem;
+}
+
+.hero-etiqueta {
+    font-size: 0.75rem;
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+    color: var(--beige);
+}
+
+.presentacion {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+/* ---------- Galería tipo mosaico ---------- */
+.galeria {
+    column-count: 3;
+    column-gap: 1rem;
+}
+
+.galeria-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.galeria-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.galeria-item:hover img {
+    transform: scale(1.03);
+}
+
+.galeria-item figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.8rem 1rem;
+    background: linear-gradient(to top, rgba(34, 34, 34, 0.7), transparent);
+    color: var(--blanco);
+    font-size: 0.75rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.galeria-item:hover figcaption {
+    opacity: 1;
+}
+
+/* ---------- Filtros del portfolio ---------- */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.filtro {
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    font-size: 0.75rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+}
+
+.filtro.activo,
+.filtro:hover {
+    border-bottom-color: var(--carbon);
+}
+
+/* ---------- Servicios ---------- */
+.servicio {
+    border-top: 1px solid var(--carbon);
+    padding: 2rem 0;
+    height: 100%;
+}
+
+.servicio-numero {
+    font-family: var(--fuente-titulos);
+    font-size: 1rem;
+    color: #999;
+}
+
+.servicio h3 {
+    font-size: 2rem;
+}
+
+.servicio-precio {
+    font-size: 0.8rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    background-color: var(--gris);
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+}
+
+/* ---------- Sobre mí ---------- */
+.sobre-foto {
+    width: 100%;
+    filter: grayscale(100%);
+}
+
+.trayectoria {
+    list-style: none;
+    padding: 0;
+    border-left: 1px solid var(--beige);
+}
+
+.trayectoria li {
+    padding: 0 0 1.2rem 1.5rem;
+    position: relative;
+}
+
+.trayectoria li::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 0.45rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--carbon);
+}
+
+.trayectoria strong {
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    margin-right: 0.5rem;
+}
+
+.paso {
+    background-color: var(--gris);
+    padding: 2rem;
+    height: 100%;
+}
+
+.paso-numero {
+    font-family: var(--fuente-titulos);
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+/* ---------- Contacto ---------- */
+.dato-contacto {
+    border-bottom: 1px solid var(--gris);
+    padding: 1rem 0;
+}
+
+.dato-contacto span {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    color: #777;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+    .galeria {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 576px) {
+    .galeria {
+        column-count: 1;
+    }
+
+    .hero {
+        height: 65vh;
+    }
+}

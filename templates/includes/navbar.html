@@ -1,0 +1,24 @@
+{% load static %}
+{% with pagina=request.resolver_match.url_name %}
+<nav class="navbar navbar-expand-lg sticky-top navbar-lumen">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'inicio' %}">
+            <img src="{% static 'img/logo.svg' %}" alt="" width="28" height="28">
+            Lumen
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link {% if pagina == 'inicio' %}active{% endif %}" href="{% url 'inicio' %}">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link {% if pagina == 'portfolio' %}active{% endif %}" href="{% url 'portfolio' %}">Portfolio</a></li>
+                <li class="nav-item"><a class="nav-link {% if pagina == 'servicios' %}active{% endif %}" href="{% url 'servicios' %}">Servicios</a></li>
+                <li class="nav-item"><a class="nav-link {% if pagina == 'sobre_mi' %}active{% endif %}" href="{% url 'sobre_mi' %}">Sobre mí</a></li>
+                <li class="nav-item"><a class="nav-link {% if pagina == 'contacto' %}active{% endif %}" href="{% url 'contacto' %}">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+{% endwith %}

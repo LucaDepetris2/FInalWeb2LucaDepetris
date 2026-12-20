@@ -1,0 +1,67 @@
+{% extends 'sitio/base_sitio.html' %}
+{% load static %}
+
+{% block titulo %}Sobre mí{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <div class="container">
+        <h1 class="seccion-titulo">Sobre mí</h1>
+        <p class="seccion-subtitulo">{{ anios_experiencia }} años detrás de la cámara</p>
+
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <img src="{% static 'sitio/img/sobre-mi.jpg' %}" alt="Tomás, fotógrafo de Lumen Photography" class="sobre-foto">
+            </div>
+            <div class="col-lg-7">
+                <h2>Tomás</h2>
+                <p>
+                    Soy fotógrafo profesional y fundador de Lumen Photography. Empecé asistiendo en producciones
+                    de moda y con los años me especialicé en retratos, eventos y fotografía de producto.
+                </p>
+                <p>
+                    Creo en la fotografía simple: buena luz, composiciones limpias y personas cómodas frente a la cámara.
+                    Cada proyecto es único, por eso escucho primero y fotografío después.
+                </p>
+
+                <h3 class="mt-4 mb-3">Trayectoria</h3>
+                <ul class="trayectoria">
+                    {% for hito in trayectoria %}
+                    <li><strong>{{ hito.anio }}</strong>{{ hito.texto }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="seccion pt-0">
+    <div class="container">
+        <h2 class="seccion-titulo">Mi forma de trabajar</h2>
+        <p class="seccion-subtitulo">Tres pasos</p>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="paso">
+                    <p class="paso-numero">01</p>
+                    <h4>Escuchar</h4>
+                    <p>Conversamos sobre tu idea, el estilo que buscás y el uso que tendrán las fotos.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="paso">
+                    <p class="paso-numero">02</p>
+                    <h4>Fotografiar</h4>
+                    <p>Una sesión relajada, en estudio o en exteriores, cuidando cada detalle de luz.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="paso">
+                    <p class="paso-numero">03</p>
+                    <h4>Entregar</h4>
+                    <p>Edición profesional y entrega en una galería online privada en pocos días.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

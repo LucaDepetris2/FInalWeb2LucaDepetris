@@ -1,0 +1,10 @@
+{% if messages %}
+<div class="container mt-4">
+    {% for mensaje in messages %}
+    <div class="alert alert-lumen alert-{{ mensaje.tags }} alert-dismissible fade show" role="alert">
+        {{ mensaje }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

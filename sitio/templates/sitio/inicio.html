@@ -1,0 +1,46 @@
+{% extends 'sitio/base_sitio.html' %}
+{% load static %}
+
+{% block titulo %}Inicio{% endblock %}
+
+{% block contenido %}
+<section class="hero" style="background-image: url('{% static 'sitio/img/hero.jpg' %}');">
+    <div class="container">
+        <p class="hero-etiqueta">Fotografía de autor · Buenos Aires</p>
+        <h1>Lumen<br>Photography</h1>
+        <p>Historias contadas con luz y sombra.</p>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="container">
+        <h2 class="seccion-titulo">Hola, soy Tomás</h2>
+        <p class="seccion-subtitulo">Fotógrafo profesional</p>
+        <p class="presentacion">
+            Fotografío personas, momentos y objetos buscando lo esencial: la luz justa, un gesto sincero
+            y una composición limpia. Trabajo en eventos, retratos, moda y producciones personales,
+            siempre con una mirada sobria y atemporal.
+        </p>
+    </div>
+</section>
+
+<section class="seccion pt-0">
+    <div class="container">
+        <h2 class="seccion-titulo">Trabajos destacados</h2>
+        <p class="seccion-subtitulo">Una selección del portfolio</p>
+
+        <div class="galeria">
+            {% for foto in destacadas %}
+            <figure class="galeria-item">
+                <img src="{% static foto.archivo %}" alt="{{ foto.titulo }}" loading="lazy">
+                <figcaption>{{ foto.titulo }} · {{ foto.categoria|capfirst }}</figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{% url 'portfolio' %}" class="btn btn-lumen">Ver portfolio completo</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

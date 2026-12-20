@@ -93,7 +93,7 @@ def iniciar_sesion(request):
             if usuario:
                 login(request, usuario)
                 messages.success(request, f'Bienvenido/a, {usuario.first_name}.')
-                return redirect('inicio')
+                return redirect('dashboard')
 
             if User.objects.filter(email__iexact=email, is_active=False).exists():
                 messages.error(request, 'Su cuenta todavía no fue validada. Revise su correo electrónico.')

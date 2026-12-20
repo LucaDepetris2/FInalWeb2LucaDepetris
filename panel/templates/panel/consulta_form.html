@@ -1,0 +1,17 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block panel %}
+<h1 class="panel-titulo">{{ titulo }}</h1>
+<p class="text-muted">La categoría se asigna automáticamente según las palabras del mensaje.</p>
+
+<form method="post" class="form-panel" novalidate>
+    {% csrf_token %}
+    {% include 'includes/campos_form.html' %}
+    <div class="d-flex gap-2">
+        <a href="{% url 'dashboard' %}" class="btn btn-lumen btn-lumen-claro">Cancelar</a>
+        <button type="submit" class="btn btn-lumen">Guardar</button>
+    </div>
+</form>
+{% endblock %}

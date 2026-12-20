@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'panel/css/panel.css' %}">
+{% endblock %}
+
+{# Plantilla intermedia del Panel de Administración: menú con sus secciones #}
+{% block contenido %}
+<section class="panel">
+    <div class="container">
+        <p class="panel-etiqueta">Panel de administración</p>
+        <nav class="panel-menu">
+            <a href="{% url 'dashboard' %}" class="{% if seccion_panel != 'cms' %}activo{% endif %}">Dashboard – Gestor de Consultas</a>
+        </nav>
+
+        {% block panel %}{% endblock %}
+    </div>
+</section>
+{% endblock %}

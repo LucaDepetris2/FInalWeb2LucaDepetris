@@ -1,0 +1,17 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block titulo %}Eliminar{% endblock %}
+
+{% block panel %}
+<h1 class="panel-titulo">Eliminar</h1>
+
+<div class="ficha">
+    <p>¿Seguro que querés eliminar <strong>{{ objeto }}</strong>? Esta acción no se puede deshacer.</p>
+</div>
+
+<form method="post" class="mt-4 d-flex gap-2">
+    {% csrf_token %}
+    <a href="{% url volver %}" class="btn btn-lumen btn-lumen-claro">Cancelar</a>
+    <button type="submit" class="btn btn-lumen">Sí, eliminar</button>
+</form>
+{% endblock %}

@@ -22,6 +22,7 @@
             <div class="navbar-usuario">
                 {% if user.is_authenticated %}
                 <span class="usuario-nombre">Hola, {{ user.first_name }}</span>
+                <a href="{% url 'dashboard' %}" class="btn btn-lumen btn-sm">Panel</a>
                 <form method="post" action="{% url 'logout' %}" class="d-inline">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-lumen btn-sm btn-lumen-claro">Salir</button>

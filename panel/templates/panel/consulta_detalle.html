@@ -1,0 +1,21 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block titulo %}Consulta de {{ consulta.nombre }}{% endblock %}
+
+{% block panel %}
+<h1 class="panel-titulo">Detalle de la consulta</h1>
+
+<div class="ficha">
+    <p><span>Fecha</span>{{ consulta.fecha|date:"d/m/Y H:i" }}</p>
+    <p><span>Nombre y apellido</span>{{ consulta.nombre }}</p>
+    <p><span>Correo electrónico</span>{{ consulta.email }}</p>
+    <p><span>Teléfono</span>{{ consulta.telefono|default:"No informado" }}</p>
+    <p><span>Categoría</span><span class="categoria categoria-{{ consulta.categoria }}">{{ consulta.get_categoria_display }}</span></p>
+    <p><span>Mensaje</span>{{ consulta.mensaje|linebreaksbr }}</p>
+</div>
+
+<div class="mt-4 d-flex gap-2">
+    <a href="{% url 'dashboard' %}" class="btn btn-lumen btn-lumen-claro">Volver</a>
+    <a href="{% url 'consulta_editar' consulta.pk %}" class="btn btn-lumen">Editar</a>
+</div>
+{% endblock %}

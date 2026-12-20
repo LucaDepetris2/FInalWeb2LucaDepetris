@@ -1,0 +1,126 @@
+/* ============================================================
+   Estilos propios de la app "panel" (Dashboard y CMS)
+   ============================================================ */
+
+.panel {
+    padding: 3rem 0 5rem;
+}
+
+.panel-etiqueta {
+    font-size: 0.7rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: #777;
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Menú de secciones del panel ---------- */
+.panel-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    border-bottom: 1px solid var(--gris);
+    margin-bottom: 2.5rem;
+}
+
+.panel-menu a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    padding: 0.8rem 0;
+    border-bottom: 2px solid transparent;
+    color: #777;
+}
+
+.panel-menu a.activo,
+.panel-menu a:hover {
+    color: var(--carbon);
+    border-bottom-color: var(--carbon);
+}
+
+.panel-titulo {
+    font-size: 2.4rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Resumen estadístico ---------- */
+.estadistica {
+    border: 1px solid var(--gris);
+    padding: 1.5rem;
+    height: 100%;
+}
+
+.estadistica-total {
+    background-color: var(--carbon);
+    color: var(--blanco);
+    border-color: var(--carbon);
+}
+
+.estadistica-numero {
+    font-family: var(--fuente-titulos);
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.estadistica-texto {
+    font-size: 0.7rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* ---------- Tabla de solicitudes ---------- */
+.tabla-panel {
+    font-size: 0.85rem;
+}
+
+.tabla-panel thead th {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--carbon);
+}
+
+.accion {
+    font-size: 0.75rem;
+    margin-left: 0.8rem;
+}
+
+.accion-eliminar {
+    color: #8A2D2D;
+}
+
+/* ---------- Etiqueta de categoría ---------- */
+.categoria {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    background-color: var(--gris);
+}
+
+.categoria-comercial { background-color: var(--beige); }
+.categoria-tecnica   { background-color: var(--carbon); color: var(--blanco); }
+.categoria-rrhh      { background-color: var(--blanco); border: 1px solid var(--carbon); }
+
+/* ---------- Ficha de detalle y formularios ---------- */
+.ficha {
+    border: 1px solid var(--gris);
+    padding: 2rem;
+    max-width: 720px;
+}
+
+.ficha p > span:first-child {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: #777;
+}
+
+.form-panel {
+    max-width: 720px;
+}

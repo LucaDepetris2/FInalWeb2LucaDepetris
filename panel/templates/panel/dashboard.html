@@ -1,0 +1,66 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block titulo %}Dashboard{% endblock %}
+
+{% block panel %}
+<h1 class="panel-titulo">Gestor de Consultas</h1>
+
+<!-- Resumen estadístico -->
+<div class="row g-3 mb-5">
+    <div class="col-6 col-lg">
+        <div class="estadistica estadistica-total">
+            <p class="estadistica-numero">{{ total }}</p>
+            <p class="estadistica-texto">Total de solicitudes</p>
+        </div>
+    </div>
+    {% for categoria in por_categoria %}
+    <div class="col-6 col-lg">
+        <div class="estadistica">
+            <p class="estadistica-numero">{{ categoria.cantidad }}</p>
+            <p class="estadistica-texto">{{ categoria.nombre }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Listado de solicitudes -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h3 m-0">Solicitudes recibidas</h2>
+    <a href="{% url 'consulta_crear' %}" class="btn btn-lumen btn-sm">+ Nueva consulta</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table tabla-panel align-middle">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Mensaje</th>
+                <th>Categoría</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for consulta in consultas %}
+            <tr>
+                <td>{{ consulta.fecha|date:"d/m/Y H:i" }}</td>
+                <td>{{ consulta.nombre }}</td>
+                <td>{{ consulta.email }}</td>
+                <td>{{ consulta.mensaje|truncatechars:50 }}</td>
+                <td><span class="categoria categoria-{{ consulta.categoria }}">{{ consulta.get_categoria_display }}</span></td>
+                <td class="text-end text-nowrap">
+                    <a href="{% url 'consulta_detalle' consulta.pk %}" class="accion">Ver</a>
+                    <a href="{% url 'consulta_editar' consulta.pk %}" class="accion">Editar</a>
+                    <a href="{% url 'consulta_eliminar' consulta.pk %}" class="accion accion-eliminar">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center py-4">Todavía no se recibieron consultas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

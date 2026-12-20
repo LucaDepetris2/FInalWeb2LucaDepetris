@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{# Plantilla intermedia para las pantallas de cuentas: una caja centrada con título y formulario #}
+{% block contenido %}
+<section class="seccion">
+    <div class="container">
+        <div class="caja-auth">
+            <h1 class="seccion-titulo">{% block titulo_caja %}{% endblock %}</h1>
+            <p class="seccion-subtitulo">Panel de administración</p>
+            {% block caja %}{% endblock %}
+        </div>
+    </div>
+</section>
+{% endblock %}

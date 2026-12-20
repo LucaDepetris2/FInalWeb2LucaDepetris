@@ -1,0 +1,18 @@
+{# Muestra todos los campos de un formulario con su etiqueta, ayuda y errores #}
+{% for error in form.non_field_errors %}
+<div class="text-danger small mb-3">{{ error }}</div>
+{% endfor %}
+
+{% for campo in form %}
+<div class="mb-4">
+    <label for="{{ campo.id_for_label }}" class="form-label">{{ campo.label }}</label>
+    {{ campo }}
+    <div class="invalid-feedback" id="error-{{ campo.name }}"></div>
+    {% if campo.help_text %}
+    <div class="form-text">{{ campo.help_text|safe }}</div>
+    {% endif %}
+    {% for error in campo.errors %}
+    <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
+</div>
+{% endfor %}

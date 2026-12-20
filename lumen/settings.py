@@ -120,3 +120,12 @@ EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 EMAIL_TIMEOUT = 10  # segundos; evita que el sitio quede colgado si el servidor no responde
+
+
+# --- Autenticación ---
+# EmailBackend: login con correo (sitio). ModelBackend: login con usuario (admin de Django).
+AUTHENTICATION_BACKENDS = [
+    'cuentas.backends.EmailBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+LOGIN_URL = 'login'  # adonde se redirige si se intenta entrar al panel sin sesión

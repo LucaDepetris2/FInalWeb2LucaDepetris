@@ -1,3 +1,6 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import CodigoValidacion, UsuarioPermitido
+
+admin.site.register(UsuarioPermitido)
+admin.site.register(CodigoValidacion)

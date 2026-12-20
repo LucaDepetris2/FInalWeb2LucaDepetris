@@ -1,0 +1,12 @@
+{% extends 'cuentas/base_cuentas.html' %}
+
+{% block titulo %}Correo enviado{% endblock %}
+{% block titulo_caja %}Revisá tu correo{% endblock %}
+
+{% block caja %}
+<p class="text-center">
+    Te enviamos un correo con un enlace e instrucciones para restablecer tu contraseña.
+    Si no lo ves, revisá la carpeta de spam.
+</p>
+<p class="caja-auth-pie"><a href="{% url 'login' %}">Volver a iniciar sesión</a></p>
+{% endblock %}

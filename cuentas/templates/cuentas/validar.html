@@ -1,0 +1,13 @@
+{% extends 'cuentas/base_cuentas.html' %}
+
+{% block titulo %}Validar cuenta{% endblock %}
+{% block titulo_caja %}Validar cuenta{% endblock %}
+
+{% block caja %}
+<p>Ingresá el código de 6 dígitos que te enviamos por correo electrónico.</p>
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% include 'includes/campos_form.html' %}
+    <button type="submit" class="btn btn-lumen w-100">Validar</button>
+</form>
+{% endblock %}

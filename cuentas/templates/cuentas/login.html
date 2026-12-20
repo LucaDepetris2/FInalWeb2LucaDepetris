@@ -1,0 +1,16 @@
+{% extends 'cuentas/base_cuentas.html' %}
+
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block titulo_caja %}Iniciar sesión{% endblock %}
+
+{% block caja %}
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% include 'includes/campos_form.html' %}
+    <button type="submit" class="btn btn-lumen w-100">Ingresar</button>
+</form>
+<p class="caja-auth-pie">
+    <a href="{% url 'olvide' %}">Olvidé mi contraseña</a><br>
+    ¿No tenés cuenta? <a href="{% url 'registro' %}">Registrate</a>
+</p>
+{% endblock %}

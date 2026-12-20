@@ -1,0 +1,22 @@
+{% extends 'cuentas/base_cuentas.html' %}
+
+{% block titulo %}Olvidé mi contraseña{% endblock %}
+{% block titulo_caja %}Olvidé mi contraseña{% endblock %}
+
+{% block caja %}
+<p>Ingresá tu correo electrónico y te enviaremos un enlace para restablecer la contraseña.</p>
+
+{% if form.email.errors %}
+<div class="alert alert-lumen alert-error" role="alert">{{ form.email.errors.0 }}</div>
+{% endif %}
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    <div class="mb-4">
+        <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+        {{ form.email }}
+    </div>
+    <button type="submit" class="btn btn-lumen w-100">Enviar enlace</button>
+</form>
+<p class="caja-auth-pie"><a href="{% url 'login' %}">Volver a iniciar sesión</a></p>
+{% endblock %}

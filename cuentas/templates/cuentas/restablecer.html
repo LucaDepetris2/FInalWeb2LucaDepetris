@@ -1,0 +1,17 @@
+{% extends 'cuentas/base_cuentas.html' %}
+
+{% block titulo %}Nueva contraseña{% endblock %}
+{% block titulo_caja %}Nueva contraseña{% endblock %}
+
+{% block caja %}
+{% if validlink %}
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% include 'includes/campos_form.html' %}
+    <button type="submit" class="btn btn-lumen w-100">Guardar contraseña</button>
+</form>
+{% else %}
+<p class="text-center">El enlace no es válido o ya fue utilizado. Solicitá uno nuevo.</p>
+<p class="caja-auth-pie"><a href="{% url 'olvide' %}">Olvidé mi contraseña</a></p>
+{% endif %}
+{% endblock %}

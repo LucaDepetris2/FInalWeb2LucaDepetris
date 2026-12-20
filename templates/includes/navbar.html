@@ -18,6 +18,18 @@
                 <li class="nav-item"><a class="nav-link {% if pagina == 'sobre_mi' %}active{% endif %}" href="{% url 'sobre_mi' %}">Sobre mí</a></li>
                 <li class="nav-item"><a class="nav-link {% if pagina == 'contacto' %}active{% endif %}" href="{% url 'contacto' %}">Contacto</a></li>
             </ul>
+
+            <div class="navbar-usuario">
+                {% if user.is_authenticated %}
+                <span class="usuario-nombre">Hola, {{ user.first_name }}</span>
+                <form method="post" action="{% url 'logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-lumen btn-sm btn-lumen-claro">Salir</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn btn-lumen btn-sm btn-lumen-claro">Ingresar</a>
+                {% endif %}
+            </div>
         </div>
     </div>
 </nav>

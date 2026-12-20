@@ -1,0 +1,22 @@
+{% extends 'emails/base_email.html' %}
+
+{% block contenido %}
+<h2 style="font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; font-size:26px; margin-top:0;">
+    Hola, {{ usuario.first_name }}
+</h2>
+<p>Recibimos tu registro en el Panel de Administración de Lumen Photography. Para activar tu cuenta:</p>
+<ol>
+    <li>Ingresá al enlace de validación (botón de abajo).</li>
+    <li>Escribí este código de validación:</li>
+</ol>
+
+<p style="text-align:center; font-size:32px; letter-spacing:10px; background-color:#EAEAEA; padding:15px; margin:20px 0;">
+    <strong>{{ codigo }}</strong>
+</p>
+
+<p style="text-align:center;">
+    <a href="{{ enlace }}" style="background-color:#222222; color:#FFFFFF; text-decoration:none; padding:12px 30px; font-size:12px; letter-spacing:2px;">VALIDAR MI CUENTA</a>
+</p>
+
+<p style="font-size:12px; color:#777777;">Si no te registraste, ignorá este correo.</p>
+{% endblock %}

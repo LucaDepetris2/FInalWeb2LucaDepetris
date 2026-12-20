@@ -1,0 +1,10 @@
+Hola, {{ user.first_name }}
+
+Recibimos un pedido para restablecer la contraseña de tu cuenta.
+Ingresá al siguiente enlace y elegí una nueva contraseña:
+
+{{ protocol }}://{{ domain }}{% url 'restablecer' uidb64=uid token=token %}
+
+Si no lo pediste, ignorá este correo.
+
+Lumen Photography

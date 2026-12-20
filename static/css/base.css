@@ -159,6 +159,54 @@ a {
     text-transform: uppercase;
 }
 
+/* Campos de formularios propios de Django (sin la clase form-control) */
+form input[type="password"]:not(.form-control),
+form input[type="email"]:not(.form-control),
+form input[type="text"]:not(.form-control) {
+    display: block;
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #BBB;
+    padding: 0.375rem 0;
+    outline: none;
+}
+
+.form-text ul {
+    padding-left: 1rem;
+    margin: 0.3rem 0 0;
+}
+
+/* ---------- Usuario en la barra de navegación ---------- */
+.navbar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-left: 1.5rem;
+}
+
+.usuario-nombre {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.btn-lumen.btn-sm {
+    padding: 0.4rem 1rem;
+    font-size: 0.65rem;
+}
+
+/* ---------- Pantallas de cuentas (login, registro, etc.) ---------- */
+.caja-auth {
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.caja-auth-pie {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    line-height: 2;
+}
+
 /* ---------- Pie de página ---------- */
 .footer-lumen {
     background-color: var(--beige);
@@ -193,6 +241,10 @@ a {
     .navbar-lumen .nav-link {
         margin-left: 0;
         padding: 0.8rem 0;
+    }
+
+    .navbar-usuario {
+        margin: 0.8rem 0 0;
     }
 }
 

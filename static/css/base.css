@@ -17,6 +17,7 @@ body {
     font-weight: 300;
     color: var(--carbon);
     background-color: var(--blanco);
+    font-variant-numeric: lining-nums;  /* números alineados (en Cormorant el 1 parece una I) */
     display: flex;
     flex-direction: column;
     min-height: 100vh;

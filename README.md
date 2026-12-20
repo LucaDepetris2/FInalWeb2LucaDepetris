@@ -15,9 +15,9 @@ Python y Django. Incluye el sitio público, un formulario de contacto, un Panel 
 ## Enlaces
 
 - **Repositorio en GitHub:** https://github.com/LucaDepetris2/FInalWeb2LucaDepetris
-- **Sitio en Render:** _(completar con la URL de Render)_
+- **Sitio en Render:** https://lumen-photography-1s60.onrender.com/
 - **API externa consumida:** Sunrise-Sunset – https://api.sunrise-sunset.org/json
-- **API propia:** `/api/consultas/`
+- **API propia:** https://lumen-photography-1s60.onrender.com/api/consultas/
 
 ## Tecnologías
 

@@ -46,6 +46,23 @@
     line-height: 1.9;
 }
 
+/* ---------- La luz de hoy (API externa) ---------- */
+.luz-del-dia {
+    background-color: var(--gris);
+}
+
+.luz-hora {
+    font-family: var(--fuente-titulos);
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+
+.luz-texto {
+    font-size: 0.7rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+}
+
 /* ---------- Galería tipo mosaico ---------- */
 .galeria {
     column-count: 3;

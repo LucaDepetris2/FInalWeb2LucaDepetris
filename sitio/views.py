@@ -1,12 +1,17 @@
-from datetime import date
+from datetime import date, datetime, timedelta
+
+import requests
 
 from django.contrib import messages
 from django.shortcuts import redirect, render
+from rest_framework.generics import ListAPIView
+from rest_framework.permissions import AllowAny
 
 from lumen.correo import enviar_correo
 
 from .forms import ConsultaForm
-from .models import Servicio
+from .models import Consulta, Servicio
+from .serializers import ConsultaSerializer
 
 # Fotografías del portfolio: archivo (dentro de static), título y categoría
 FOTOS = [
@@ -31,9 +36,41 @@ FOTOS = [
 CATEGORIAS = ['retratos', 'eventos', 'moda', 'productos']
 
 
+def obtener_hora_dorada():
+    """
+    Consume la API externa Sunrise-Sunset (https://api.sunrise-sunset.org) para obtener
+    el amanecer y el atardecer de hoy en Buenos Aires y calcular la hora dorada.
+    Devuelve None si la API no responde.
+    """
+    url = 'https://api.sunrise-sunset.org/json'
+    parametros = {
+        'lat': -34.6037,
+        'lng': -58.3816,
+        'formatted': 0,  # horarios en formato ISO
+        'tzid': 'America/Argentina/Buenos_Aires',
+    }
+    try:
+        respuesta = requests.get(url, params=parametros, timeout=5)
+        datos = respuesta.json()['results']
+    except Exception:
+        return None
+
+    amanecer = datetime.fromisoformat(datos['sunrise'])
+    atardecer = datetime.fromisoformat(datos['sunset'])
+    return {
+        'amanecer': amanecer,
+        'atardecer': atardecer,
+        # La hora dorada es aproximadamente la primera hora después del amanecer y la última antes del atardecer
+        'dorada_manana_fin': amanecer + timedelta(hours=1),
+        'dorada_tarde_inicio': atardecer - timedelta(hours=1),
+    }
+
+
 def inicio(request):
-    # Las primeras 6 fotos se muestran como destacadas
-    contexto = {'destacadas': FOTOS[:6]}
+    contexto = {
+        'destacadas': FOTOS[:6],  # las primeras 6 fotos se muestran como destacadas
+        'luz': obtener_hora_dorada(),
+    }
     return render(request, 'sitio/inicio.html', contexto)
 
 
@@ -83,3 +120,11 @@ def contacto(request):
         form = ConsultaForm()
 
     return render(request, 'sitio/contacto.html', {'form': form})
+
+
+class ConsultasAPI(ListAPIView):
+    """API propia (Django REST Framework): lista en JSON las consultas guardadas en PostgreSQL."""
+    queryset = Consulta.objects.all()
+    serializer_class = ConsultaSerializer
+    authentication_classes = []        # sin autenticación, como pide la consigna
+    permission_classes = [AllowAny]    # cualquiera puede consultarla

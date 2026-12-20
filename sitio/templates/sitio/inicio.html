@@ -43,4 +43,36 @@
         </div>
     </div>
 </section>
+
+<!-- Datos de la API externa Sunrise-Sunset -->
+<section class="seccion luz-del-dia">
+    <div class="container">
+        <h2 class="seccion-titulo">La luz de hoy</h2>
+        <p class="seccion-subtitulo">Buenos Aires · {% now "j \d\e F" %}</p>
+
+        {% if luz %}
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3">
+                <p class="luz-hora">{{ luz.amanecer|time:"H:i" }}</p>
+                <p class="luz-texto">Amanecer</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <p class="luz-hora">{{ luz.amanecer|time:"H:i" }} – {{ luz.dorada_manana_fin|time:"H:i" }}</p>
+                <p class="luz-texto">Hora dorada de la mañana</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <p class="luz-hora">{{ luz.dorada_tarde_inicio|time:"H:i" }} – {{ luz.atardecer|time:"H:i" }}</p>
+                <p class="luz-texto">Hora dorada de la tarde</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <p class="luz-hora">{{ luz.atardecer|time:"H:i" }}</p>
+                <p class="luz-texto">Atardecer</p>
+            </div>
+        </div>
+        <p class="text-center mt-4 small">La hora dorada es el momento ideal para sesiones en exteriores: luz cálida, suave y con sombras largas.</p>
+        {% else %}
+        <p class="text-center">No pudimos obtener los horarios de luz en este momento.</p>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}

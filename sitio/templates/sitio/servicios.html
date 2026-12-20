@@ -13,9 +13,9 @@
             {% for servicio in servicios %}
             <div class="col-md-6">
                 <article class="servicio">
-                    <p class="servicio-numero">0{{ forloop.counter }}</p>
+                    <p class="servicio-numero">{{ forloop.counter|stringformat:"02d" }}</p>
                     <h3>{{ servicio.titulo }}</h3>
-                    <p>{{ servicio.descripcion }}</p>
+                    <p>{{ servicio.descripcion|linebreaksbr }}</p>
                     <p class="servicio-precio">Desde $ {{ servicio.precio_desde|floatformat:"0g" }}</p>
                 </article>
             </div>

@@ -11,7 +11,13 @@
     <div class="container">
         <p class="panel-etiqueta">Panel de administración</p>
         <nav class="panel-menu">
-            <a href="{% url 'dashboard' %}" class="{% if seccion_panel != 'cms' %}activo{% endif %}">Dashboard – Gestor de Consultas</a>
+            {% if '/contenidos/' in request.path %}
+            <a href="{% url 'dashboard' %}">Dashboard – Gestor de Consultas</a>
+            <a href="{% url 'cms' %}" class="activo">CMS – Gestor de Contenidos</a>
+            {% else %}
+            <a href="{% url 'dashboard' %}" class="activo">Dashboard – Gestor de Consultas</a>
+            <a href="{% url 'cms' %}">CMS – Gestor de Contenidos</a>
+            {% endif %}
         </nav>
 
         {% block panel %}{% endblock %}

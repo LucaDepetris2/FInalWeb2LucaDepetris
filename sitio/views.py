@@ -6,6 +6,7 @@ from django.shortcuts import redirect, render
 from lumen.correo import enviar_correo
 
 from .forms import ConsultaForm
+from .models import Servicio
 
 # Fotografías del portfolio: archivo (dentro de static), título y categoría
 FOTOS = [
@@ -42,20 +43,8 @@ def portfolio(request):
 
 
 def servicios(request):
-    servicios = [
-        {'titulo': 'Retratos', 'precio_desde': 80000,
-         'descripcion': 'Sesiones individuales, familiares o corporativas, en estudio o en exteriores. '
-                        'Incluye asesoramiento de vestuario y entrega de 20 fotografías editadas en alta resolución.'},
-        {'titulo': 'Eventos', 'precio_desde': 250000,
-         'descripcion': 'Cobertura de casamientos, cumpleaños y eventos empresariales. '
-                        'Registro documental y natural de cada momento, con galería online privada para compartir.'},
-        {'titulo': 'Moda', 'precio_desde': 180000,
-         'descripcion': 'Producciones editoriales, lookbooks y campañas para marcas y diseñadores. '
-                        'Trabajo en equipo con estilistas y maquilladores para lograr una estética cuidada.'},
-        {'titulo': 'Productos', 'precio_desde': 120000,
-         'descripcion': 'Fotografía de producto para tiendas online, catálogos y redes sociales. '
-                        'Fondos neutros o ambientados según la identidad de cada marca.'},
-    ]
+    # El contenido sale de la base de datos: se administra desde el CMS del panel
+    servicios = Servicio.objects.all()
     return render(request, 'sitio/servicios.html', {'servicios': servicios})
 
 

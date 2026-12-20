@@ -41,3 +41,17 @@ class Consulta(models.Model):
 
     def __str__(self):
         return f'{self.nombre} - {self.get_categoria_display()}'
+
+
+class Servicio(models.Model):
+    """Servicios que se muestran en la página pública Servicios. Se administran desde el CMS."""
+    titulo = models.CharField('título', max_length=100)
+    descripcion = models.TextField('descripción')
+    precio_desde = models.PositiveIntegerField('precio desde ($)')
+    orden = models.PositiveIntegerField('orden', default=0, help_text='Posición en la página (menor = primero).')
+
+    class Meta:
+        ordering = ['orden', 'id']
+
+    def __str__(self):
+        return self.titulo
